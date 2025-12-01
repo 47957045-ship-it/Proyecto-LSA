@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Traductor IA LSA </title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <h1>Traductor texto a Señas (IA)</h1>
+
+    <!-- VISOR 3D -->
+    <div id="viewer3d-wrapper">
+      <h3>Avatar en 3D</h3>
+      <div id="viewer3d"></div>
+    </div>
+
+    <!-- CONTROLES -->
+    <div class="controls">
+      <div class="input-container">
+        <textarea id="texto" class="input" placeholder="Escribí algo... Ej: Hola, ¿cómo estás?"></textarea>
+      </div>
+
+
+      <div class="options">
+
+        <!-- BOTÓN TRADUCIR -->
+        <button id="traducirBtn" class="button">
+          <span class="shadow"></span>
+          <span class="edge"></span>
+          <span class="front"><span>Traducir con IA</span></span>
+        </button>
+
+        <!-- BOTÓN LIMPIAR (gris) -->
+        <button id="limpiarBtn" class="button button-sec">
+          <span class="shadow"></span>
+          <span class="edge"></span>
+          <span class="front"><span>Limpiar</span></span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- RESULTADO -->
+    <section id="resultado" class="resultado">
+      <h2>Resultado</h2>
+
+      <!-- 🔵 Botón siempre visible -->
+      <div id="result-header">
+        <span id="glosaTexto"></span>
+
+        <!-- BOTÓN REPRODUCIR FRASE COMPLETA -->
+        <button id="playFraseBtn" class="button" style="display:none;">
+          <span class="shadow"></span>
+          <span class="edge"></span>
+          <span class="front"><span>▶ Reproducir frase completa</span></span>
+        </button>
+      </div>
+
+      <div id="secuencia" class="secuencia"></div>
+    </section>
+
+    <footer class="footer">
+      <small>Prototipo MVP IA • Lengua de Señas Argentina</small>
+    </footer>
+  </main>
+
+  <!-- Three.js + Loader -->
+  <script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <!-- Motor del visor 3D -->
+  <script src="viewer3d.js"></script>
+
+  <!-- Lógica del traductor -->
+  <script src="script.js"></script>
+
+</body>
+</html>

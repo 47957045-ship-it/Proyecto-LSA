@@ -1,0 +1,291 @@
+/* =========================================================
+      🔥 ESTILO FUTURISTA + DIMENSIONES ORIGINALES V4
+      🔥 CON BOTONES 3D COMPLETOS (UIVERSE.IO)
+========================================================= */
+
+:root{
+  --blue-main:#4ea7ff;
+  --purple-main:#8f6bff;
+  --cyan-main:#54ffe7;
+  --text-light:#f5f7ff;
+
+  --glass-bg:rgba(255,255,255,0.12);
+  --glass-border:rgba(255,255,255,0.25);
+
+  --blue:#1e88e5;
+  --blue-dark:#1565c0;
+}
+
+/* RESET */
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:Inter, Roboto, Arial, sans-serif;
+
+  background: linear-gradient(135deg,#1b1f36 0%,#243b6b 30%,#3d2e75 60%,#1ba9c2 100%);
+  background-attachment: fixed;
+
+  color:var(--text-light);
+  padding:24px;
+  text-align:center;
+
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+/* =========================================================
+                   CONTENEDOR PRINCIPAL
+========================================================= */
+.container{
+  width:90%;
+  max-width:1000px;
+  min-height:85vh;
+  margin:30px auto;
+
+  background:var(--glass-bg);
+  border-radius:20px;
+  padding:40px;
+
+  border:1.5px solid var(--glass-border);
+  backdrop-filter:blur(16px);
+
+  box-shadow:
+    0 0 25px rgba(255,255,255,0.15),
+    0 12px 40px rgba(0,0,0,0.45);
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+h1{
+  margin:0 0 20px 0;
+  font-size:2rem;
+  color:white;
+  text-shadow:0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* =========================================================
+                        VIEWER 3D
+========================================================= */
+#viewer3d-wrapper{
+  width:100%;
+  margin-bottom:20px;
+}
+
+#viewer3d{
+  width:100%;
+  height:360px;      /* ← Dimensión original */
+  min-height:360px;
+  background:rgba(255,255,255,0.08);
+  border-radius:16px;
+  border:1px solid var(--glass-border);
+  box-shadow:0 6px 22px rgba(0,0,0,0.55);
+  overflow:hidden;
+}
+
+/* =========================================================
+                      TEXTAREA
+========================================================= */
+.controls{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+#texto{
+  width:750px;
+  min-height:150px;
+  padding:14px 18px;
+  border-radius:14px;
+
+  border:1.8px solid rgba(255,255,255,0.35);
+  background:rgba(255,255,255,0.10);
+  backdrop-filter:blur(14px);
+
+  color:white;
+  resize:vertical;
+
+  box-shadow: inset 0 0 18px rgba(255,255,255,0.08);
+}
+
+#texto::placeholder{
+  color:#dbe2ff;
+}
+
+.options{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  margin-top:10px;
+}
+
+/* =========================================================
+                🔥 BOTONES 3D UIVERSE.IO 🔥
+========================================================= */
+
+.button {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Sombra */
+.button .shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  transform: translateY(2px);
+  transition: transform 600ms cubic-bezier(0.3,0.7,0.4,1);
+}
+
+/* Borde */
+.button .edge {
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  border-radius: 10px;
+  background: linear-gradient(
+    to left,
+    hsl(217,33%,16%) 0%,
+    hsl(217,33%,32%) 8%,
+    hsl(217,33%,32%) 92%,
+    hsl(217,33%,16%) 100%
+  );
+}
+
+/* Frente del botón */
+.button .front {
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding: 14px 32px;
+  font-size:1.15rem;
+
+  color:white;
+  background:hsl(217,33%,17%);
+  border-radius:10px;
+
+  transform:translateY(-4px);
+  transition:transform 600ms cubic-bezier(0.3,0.7,0.4,1);
+
+  font-weight:600;
+}
+
+.button:hover .shadow { transform: translateY(4px); }
+.button:hover .front  { transform: translateY(-6px); }
+.button:active .shadow{ transform: translateY(1px); }
+.button:active .front { transform: translateY(-2px); }
+
+.button .front span { user-select:none; }
+
+/* -------- BOTÓN LIMPIAR -------- */
+.btn-sec .front{
+  background:#ddd;
+  color:#333;
+}
+.btn-sec .edge{
+  background:linear-gradient(to left,#bbb,#e5e5e5,#e5e5e5,#bbb);
+}
+
+/* -------- BOTONES PEQUEÑOS -------- */
+.btn-small .front{
+  padding:8px 15px;
+  font-size:0.9rem;
+}
+.btn-small .shadow,
+.btn-small .edge,
+.btn-small .front{
+  border-radius:6px;
+}
+
+/* =========================================================
+                    RESULTADO / TARJETAS
+========================================================= */
+
+.resultado{ margin-top:28px; }
+
+#result-header{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+#glosaTexto{
+  background:rgba(255,255,255,0.18);
+  padding:10px 20px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.35);
+  font-weight:600;
+  color:white;
+}
+
+.play-frase-btn{
+  background:rgba(255,255,255,0.20);
+  border:1px solid rgba(255,255,255,0.35);
+  color:white;
+}
+.play-frase-btn:hover{ background:rgba(255,255,255,0.32); }
+
+/* Palabras */
+.gif-container{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.gif-card{
+  width:190px;
+  background:rgba(255,255,255,0.18);
+  border-radius:12px;
+  padding:15px;
+  border:1px solid rgba(255,255,255,0.25);
+  box-shadow:0 4px 14px rgba(0,0,0,0.4);
+  color:white;
+}
+
+.gif-label{ font-weight:bold; }
+
+/* =========================================================
+                        RESPONSIVE
+========================================================= */
+
+@media(max-width:600px){
+  #viewer3d{
+    height:260px;
+    min-height:260px;
+  }
+  #texto{
+    width:100%;
+  }
+  #result-header{
+    flex-direction:column;
+    gap:12px;
+  }
+  .gif-card{
+    width:150px;
+  }
+}
